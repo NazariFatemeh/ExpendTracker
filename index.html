@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A simple and modern expense tracker built with HTML, CSS, and Vanilla JavaScript."
+    />
+    <title>Expense Tracker</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="container">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">$</div>
+          <div>
+            <h1>Expense Tracker</h1>
+            <p>Manage your money with ease</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <section class="balance-card" aria-labelledby="balance-title">
+        <div>
+          <p class="card-label" id="balance-title">Total Balance</p>
+          <h2 id="balance">$0.00</h2>
+        </div>
+
+        <div class="balance-icon" aria-hidden="true">$</div>
+      </section>
+
+      <section class="summary-grid" aria-label="Financial summary">
+        <article class="summary-card income-card">
+          <div class="summary-icon" aria-hidden="true">↗</div>
+          <div>
+            <p class="card-label">Total Income</p>
+            <h3 id="income">$0.00</h3>
+          </div>
+        </article>
+
+        <article class="summary-card expense-card">
+          <div class="summary-icon" aria-hidden="true">↘</div>
+          <div>
+            <p class="card-label">Total Expenses</p>
+            <h3 id="expenses">$0.00</h3>
+          </div>
+        </article>
+      </section>
+
+      <div class="content-grid">
+        <!-- Transaction Form -->
+        <section class="form-section card" aria-labelledby="form-title">
+          <div class="section-heading">
+            <h2 id="form-title">Add Transaction</h2>
+            <p>Record your income or expenses.</p>
+          </div>
+
+          <form id="transaction-form" novalidate>
+            <div class="form-group">
+              <label for="title">Title / Description</label>
+              <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="e.g. Grocery shopping"
+                autocomplete="off"
+              />
+              <small class="error-message" id="title-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="amount">Amount</label>
+              <div class="input-with-symbol">
+                <span>$</span>
+                <input
+                  type="number"
+                  id="amount"
+                  name="amount"
+                  placeholder="0.00"
+                  min="0"
+                  step="0.01"
+                  inputmode="decimal"
+                />
+              </div>
+              <small class="error-message" id="amount-error"></small>
+            </div>
+
+            <fieldset class="form-group type-group">
+              <legend>Transaction Type</legend>
+
+              <div class="type-options">
+                <label class="type-option">
+                  <input type="radio" name="type" value="income" />
+                  <span>Income</span>
+                </label>
+
+                <label class="type-option">
+                  <input type="radio" name="type" value="expense" />
+                  <span>Expense</span>
+                </label>
+              </div>
+
+              <small class="error-message" id="type-error"></small>
+            </fieldset>
+
+            <button class="submit-button" type="submit">Add Transaction</button>
+          </form>
+        </section>
+        <section class="history-section card" aria-labelledby="history-title">
+          <div class="section-heading history-heading">
+            <div>
+              <h2 id="history-title">Transaction History</h2>
+              <p id="transaction-count">0 transactions</p>
+            </div>
+          </div>
+
+          <div
+            class="transaction-list"
+            id="transaction-list"
+            aria-live="polite"
+          ></div>
+
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon" aria-hidden="true">📋</div>
+            <h3>No transactions yet</h3>
+            <p>Add your first transaction to see it here.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
